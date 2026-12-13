@@ -1,5 +1,15 @@
 # OverMap Release Notes
 
+## 13 December 2026
+**Version 2026.12.13**
+- Upgraded all dependencies to latest major version
+- Fixed maps drifting out of sync when zooming, in both side-by-side and overlay modes
+- Fixed maps not lining up when switching overlay mode on or off
+- Fixed incorrect map positions and coordinates for places near the 180° meridian
+- Fixed an error when pressing Enter in the search field without choosing a city
+- Fixed the app failing to load when saved settings were corrupted
+- Removed Google Analytics
+
 ## 18 March 2023
 **Version 2023.3.18**
 - Upgraded all dependencies to latest major version
