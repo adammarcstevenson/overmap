@@ -22,10 +22,11 @@ export default class Model {
   zoom: number
 
   constructor() {
-    this.maps = getLocalStorage('maps') || defaults.maps
+    const maps = getLocalStorage<StoredMapCoordinates>('maps')
+    this.maps = maps?.map1?.center && maps?.map2?.center ? maps : defaults.maps
     this.mapStyles = styles
-    this.overlay = getLocalStorage('overlay') || defaults.overlay
-    this.zoom = getLocalStorage('zoom') || defaults.zoom
+    this.overlay = getLocalStorage<boolean>('overlay') ?? defaults.overlay
+    this.zoom = getLocalStorage<number>('zoom') ?? defaults.zoom
   }
 
   // Model update functions

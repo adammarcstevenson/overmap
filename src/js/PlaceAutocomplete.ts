@@ -16,7 +16,9 @@ export default class PlaceAutocomplete {
 
     // Adds autocomplete event listeners
     autocomplete.addListener('place_changed', () => {
-      handlers.onAutocompleteSelection(key, autocomplete.getPlace().geometry.location.toJSON())
+      // The place has no geometry when the user presses Enter without picking a suggestion
+      const location = autocomplete.getPlace().geometry?.location
+      if (location) handlers.onAutocompleteSelection(key, location.toJSON())
     })
   }
 }

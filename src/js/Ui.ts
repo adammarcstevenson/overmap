@@ -128,7 +128,7 @@ export default class Ui {
 
     // Clone the deselected map and add it to DOM
     const mapsContainer = document.querySelector('.map-container')
-    let clone = deselectedMap.cloneNode(true) as HTMLElement
+    const clone = deselectedMap.cloneNode(true) as HTMLElement
     clone.id = `${deselectedMap.id}-clone`
     clone.classList.add('map-clone')
     mapsContainer.appendChild(clone)

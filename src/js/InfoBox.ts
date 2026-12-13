@@ -1,7 +1,7 @@
 import template from '../templates/info-box.html'
 
 export default class InfoBox {
-  infoBoxVisible: Boolean
+  infoBoxVisible: boolean
 
   constructor(div: HTMLElement) {
     this.infoBoxVisible = false

@@ -34,8 +34,8 @@ module.exports = {
   plugins: [
     ...
      new Dotenv({
-      path: './.env.development.local',
-      safe: true
+      path: path.resolve('./.env.development.local'),
+      safe: path.resolve('./.env.example')
     })
     ...
   ]

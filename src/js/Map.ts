@@ -55,6 +55,7 @@ export default class Map {
     this.map.setCenter(center)
   }
   updateZoom(zoom: number) {
+    if (this.map.getZoom() === zoom) return // No 'zoom_changed' event would fire to reset the flag
     this.systemZoomChange = true // Set flag for programmatic zoom change
     this.map.setZoom(zoom)
   }

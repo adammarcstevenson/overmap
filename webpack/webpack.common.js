@@ -1,9 +1,8 @@
 const path = require('path')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
-const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 
 module.exports = {
-  entry: path.resolve('/src/index.ts'),
+  entry: path.resolve('./src/index.ts'),
   module: {
     rules: [
       {
@@ -33,11 +32,11 @@ module.exports = {
   },
   output: {
     path: path.resolve('./public'),
+    clean: true,
   },
   plugins: [
-    new CleanWebpackPlugin(),
     new HtmlWebpackPlugin({
-      template: path.resolve('/src/templates/index.html'),
+      template: path.resolve('./src/templates/index.html'),
       title: 'OverMap'
     })
   ],

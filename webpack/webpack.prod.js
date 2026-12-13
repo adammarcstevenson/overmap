@@ -15,7 +15,7 @@ module.exports = merge(common, {
         test: /\.(png|svg|jpg|gif)$/,
         type: 'asset/resource',
         generator: {
-          filename: 'img/[name]-[contenthash].[ext]'
+          filename: 'img/[name]-[contenthash][ext]'
         }
       }
     ]
@@ -23,7 +23,7 @@ module.exports = merge(common, {
   plugins: [
     new Dotenv({
       path: path.resolve('./.env.production.local'),
-      safe: true
+      safe: path.resolve('./.env.example')
     })
   ]
 })

@@ -85,6 +85,13 @@ export default class OverMap {
     this.ui.updateMapSearchField(id, userCenter)
   }
   onOverlayChange(overlay: boolean) {
+    // Keep each map's perceived center in place when switching between side-by-side and overlay modes
+    for (const id in this.maps) {
+      const map = this.maps[id]
+      const divCenter = overlay ? getUserCenter(map) : getDivCenter(map, map.getCenter())
+      this.model.setMaps(id, divCenter)
+      map.updateCenter(divCenter)
+    }
     this.model.setOverlay(overlay)
     this.ui.updateOverlay(overlay)
   }
@@ -94,12 +101,14 @@ export default class OverMap {
     for (const key in this.maps) {
       if (key === id) continue
       const map = this.maps[key]
-      let userCenter = map.getCenter()
-      if (!this.model.overlay) {
-        userCenter = getUserCenter(map)
+      if (this.model.overlay) {
+        map.updateZoom(zoom)
+        continue
       }
+      // Calculate the new <div> center before zooming, since the map's bounds don't update until it re-renders
+      const userCenter = getUserCenter(map)
+      const divCenter = getDivCenter(map, userCenter, zoom)
       map.updateZoom(zoom)
-      let divCenter = getDivCenter(map, userCenter)
       map.updateCenter(divCenter)
     }
   }
