@@ -1,7 +1,7 @@
 # OverMap Release Notes
 
-## 13 December 2026
-**Version 2026.12.13**
+## 14 December 2026
+**Version 2026.12.14**
 - Upgraded all dependencies to latest major version
 - Fixed maps drifting out of sync when zooming, in both side-by-side and overlay modes
 - Fixed maps not lining up when switching overlay mode on or off
