@@ -93,7 +93,7 @@ export default class OverMap {
       map.updateCenter(divCenter)
     }
     this.model.setOverlay(overlay)
-    this.ui.updateOverlay(overlay)
+    this.ui.updateOverlay(overlay, true)
   }
   onZoomChange(id: string, zoom: number) {
     this.model.setZoom(zoom)

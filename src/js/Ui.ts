@@ -86,9 +86,21 @@ export default class Ui {
     field.value = decimalToDegrees(center)
     field.readOnly = true
   }
-  updateOverlay(overlay: boolean) {
+  updateOverlay(overlay: boolean, animate = false) {
     for (const id in this.maps) {
       const map = this.maps[id]
+      if (animate) {
+        /*
+         * The map has just been re-centered so the user's city stays in view across the mode change. That shifts the
+         * map's contents by a quarter of its width, so start the slide transition a quarter of the way along to cancel
+         * the shift out: the city then glides smoothly from its old position to its new one instead of jumping.
+         */
+        map.container.style.transition = 'none'
+        map.container.style.transform = `translateX(${id === 'map1' ? '-25%' : '25%'})`
+        map.container.getBoundingClientRect() // Force a reflow so the starting position applies before the transition
+        map.container.style.transition = ''
+        map.container.style.transform = ''
+      }
       if (overlay) {
         map.container.classList.add('overlay')
         map.radioSelector.disabled = false
